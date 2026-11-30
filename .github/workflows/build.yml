@@ -1,0 +1,33 @@
+name: Dada desktop builds
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh mac/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DadaPet-macOS
+          path: dist/*
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci
+        working-directory: win
+      - run: npm run dist
+        working-directory: win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DadaPet-Windows
+          path: win/target/release/bundle/nsis/*.exe

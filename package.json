@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests/state.test.cjs tests/render.cjs tests/petal-clearance.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  }
+}

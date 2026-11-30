@@ -1,0 +1,18 @@
+<!doctype html><html><meta charset="utf-8"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}canvas{display:block}</style><body><script src="../web/three.min.js"></script><script src="../web/core.js"></script><script src="../web/cat.js"></script><script>
+addEventListener('load',()=>{
+ const d=K.dada;
+ d.head.scale.setScalar(.91);
+ d.head.position.set(.07,1.33,.29);
+ d.head.rotation.set(-.08,.17,-.25);
+ d.rig.rotation.y=-.08;
+ d.rig.rotation.z=.05;
+ const key=new THREE.DirectionalLight('#fff3e5',.85);key.position.set(-3,5,7);K.scene.add(key);K.scene.add(new THREE.AmbientLight('#fff1df',.42));
+ const redToon=new THREE.MeshToonMaterial({color:'#d7131e',side:THREE.FrontSide});const grayToon=new THREE.MeshToonMaterial({color:'#55575b'});
+ for(const petal of d.petals){petal.userData.shell.material=grayToon;petal.userData.rear.material=grayToon;petal.children.find(m=>m.material?.color?.getHexString?.()==='ec101c').material=redToon;}
+ for(const mesh of [d.body,...d.legs,...d.arms.flatMap(a=>[a.upper,a.paw])])mesh.material=grayToon;
+ d.petals.forEach((p,i)=>d.curlPetal(p,[.38,.22,.31,.24,.42][i]));
+ // This portrait uses the real character geometry and a soft stepped light.
+ K.camera.clearViewOffset();K.camera.aspect=1;K.camera.fov=23;K.camera.position.set(.75,2.25,6.5);K.camera.lookAt(0,1.24,0);K.camera.updateProjectionMatrix();
+ K.renderer.setSize(1024,1024,false);K.renderer.setPixelRatio(1);K.renderer.render(K.scene,K.camera);
+});
+</script></body></html>

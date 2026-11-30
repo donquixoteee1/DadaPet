@@ -1,0 +1,28 @@
+# Build output and release artifacts
+build/
+dist/
+node_modules/
+artifacts/icon-character.png
+artifacts/icon-64-preview.png
+
+# Local code-signing identity: private key plus its password. Never commit.
+signing/
+
+# Screenshots and reference material from the paid app this is modelled on
+snaps/
+ref/
+
+.DS_Store
+
+# Windows build (Tauri)
+win/node_modules/
+win/target/
+win/gen/
+win/out/
+
+# Download page build (tools/site/build.js)
+_site/
+tools/site/node_modules/
+
+# Local git worktrees
+.worktrees/
