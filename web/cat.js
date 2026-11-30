@@ -12,7 +12,7 @@
  const body=sculpt(rig,[[0,.48],[-.2,.43],[-.29,.48],[-.28,.66],[-.3,.85],[-.23,1.05],[0,1.07],[.23,1.05],[.3,.85],[.28,.66],[.29,.48],[.2,.43],[0,.48]]);
  body.scale.set(.8,.88,1);
  const legs=[-1,1].map(side=>{const leg=sculpt(rig,[[-.085,.52],[-.10,.38],[-.075,.20],[-.11,.09],[-.19,.07],[-.18,.015],[-.12,.01],[-.06,-.005],[.08,.005],[.09,.03],[.095,.20],[.065,.37],[.085,.52],[.04,.54],[-.04,.54],[-.085,.52]],.13);leg.position.x=side*.125;leg.scale.x=side===-1?.82:-.82;const toes=[-.14,-.055,.03].map((x,i)=>oval(leg,grey,x,.025,.12,.044,i===1?.045:.038,.05));leg.userData.toes=toes;return leg;});
- const arms=[-1,1].map(s=>{const upper=oval(rig,grey,s*.28,.72,.01,.09,.27,.10);const paw=oval(rig,grey,s*.35,.47,.035,.10,.115,.105);const fingers=[-.64,0,.64].map((x,i)=>{const finger=oval(paw,grey,x,-.78,.30,.31,i===1?.53:.45,.37);finger.rotation.z=-x*.22;return finger;});return {upper,paw,fingers,s};});
+ const arms=[-1,1].map(s=>{const upper=oval(rig,grey,s*.28,.72,.01,.09,.27,.10);const paw=oval(rig,grey,s*.38,.47,.035,.10,.115,.105);const fingers=[-1,0,1].map(spread=>{const finger=oval(paw,grey,spread*.8,spread===0?-.88:-.5,.30,.3,spread===0?.51:.45,.37);finger.rotation.z=spread*.7;return finger;});return {upper,paw,fingers,s};});
  const head=new THREE.Group();head.position.set(0,1.32,.24);rig.add(head);head.scale.setScalar(.75);
  const skull=oval(head,grey,0,0,-.05,.19,.19,.11);const petals=[];
  // Dense longitudinal strips let the entire skin bend. Inner surface, grey backing and teeth

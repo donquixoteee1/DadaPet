@@ -24,7 +24,7 @@
  const lag=headLag.step(sway,dt);
  d.soften(d.body,sway,hunch,'body');
  d.rig.position.set(.88*roll,groundY,.10*roll);d.rig.rotation.set(-.13*crouch+.15*runBlend,turn,.025*stride*runBlend+Math.sin(t*1.45)*.009);
- d.rig.scale.set(1+squash*.35,1-squash-.13*bend,1);
+ d.rig.scale.set(.8*(1+squash*.35),.8*(1-squash-.13*bend),.8);
  d.head.position.x=lag;d.head.position.z=.24+hunch;
  d.head.position.y=1.32-.30*crouch-.035*runBlend*Math.sin(runPhase*2-.5);
  // Pointer is supplied in window-relative pixels, including positions outside the window.
@@ -48,7 +48,7 @@
  const hits=ray.intersectObjects(d.dragMeshes,true);const touched=hits.length?hits[0].object:null;
  const approach=(v,target)=>v+(target-v)*(1-Math.exp(-dt*8));
  bodyTouch=approach(bodyTouch,!pressed&&touched===d.body?1:0);
- d.arms.forEach((a,i)=>{armTouch[i]=approach(armTouch[i],!pressed&&(touched===a.paw||touched===a.upper||a.fingers.includes(touched))?1:0);const reach=armTouch[i];const swing=Math.sin(runPhase+(i?Math.PI:0))*runBlend;const support=Math.sin(pose*Math.PI);const desired=K.V(a.s*(.31+.09*reach+.08*support)+lag*.55,.48+.17*reach-.07*support-.20*crouch+.12*runBlend+.09*swing,.035+.12*reach+.12*crouch+hunch*.4-.25*swing);if(!a.follow)a.follow=new K.Spring(a.paw.position,2.5,.8);a.follow.hz=2.5+runBlend*2;a.paw.position.copy(a.follow.step(desired,dt));const shoulder=K.V(a.s*.22+sway*.8,.89-.25*crouch,hunch*.8),end=a.paw.position.clone();a.upper.position.copy(shoulder).add(end).multiplyScalar(.5);a.upper.scale.set(.09,shoulder.distanceTo(end)/2+.025,.10);a.upper.quaternion.setFromUnitVectors(K.V(0,1,0),end.sub(shoulder).normalize());d.soften(a.upper,a.s*(.14+.13*support),.12+.20*reach,'arm');});
+ d.arms.forEach((a,i)=>{armTouch[i]=approach(armTouch[i],!pressed&&(touched===a.paw||touched===a.upper||a.fingers.includes(touched))?1:0);const reach=armTouch[i];const swing=Math.sin(runPhase+(i?Math.PI:0))*runBlend;const support=Math.sin(pose*Math.PI);const desired=K.V(a.s*(.38+.09*reach+.08*support)+lag*.55,.48+.17*reach-.07*support-.20*crouch+.12*runBlend+.09*swing,.035+.12*reach+.12*crouch+hunch*.4-.25*swing);if(!a.follow)a.follow=new K.Spring(a.paw.position,2.5,.8);a.follow.hz=2.5+runBlend*2;a.paw.position.copy(a.follow.step(desired,dt));const shoulder=K.V(a.s*.22+sway*.8,.89-.25*crouch,hunch*.8),end=a.paw.position.clone();a.upper.position.copy(shoulder).add(end).multiplyScalar(.5);a.upper.scale.set(.09,shoulder.distanceTo(end)/2+.025,.10);a.upper.quaternion.setFromUnitVectors(K.V(0,1,0),end.sub(shoulder).normalize());d.soften(a.upper,a.s*(.14+.13*support),.12+.20*reach,'arm');});
  d.legs.forEach((leg,i)=>{legTouch[i]=approach(legTouch[i],!pressed&&(touched===leg||leg.userData.toes.some(toe=>toe===touched||toe.children.includes(touched)))?1:0);d.soften(leg,sway*.16,.10*crouch+.04*bend,'leg');leg.scale.y=1-.5*crouch;const swing=Math.sin(runPhase+(i?Math.PI:0))*runBlend;leg.rotation.x=-.23*legTouch[i]+.5*crouch+.72*swing;leg.position.y=.52*(1-Math.cos(.72*swing));leg.position.z=-.52*Math.sin(.72*swing);leg.rotation.z=(i?1:-1)*(.06*bend+.10*crouch);});
  // Test the actual deformed underside in rig space. Keep it ahead of shoulders;
  // ordinary depth testing remains enabled (no overlay/depth-order workaround).
@@ -56,7 +56,7 @@
  for(const petal of d.petals){for(const mesh of [petal.userData.rear,petal.userData.edge]){const vertices=mesh.geometry.attributes.position;relative.multiplyMatrices(rigInverse,mesh.matrixWorld);for(let i=0;i<vertices.count;i++){clearancePoint.fromBufferAttribute(vertices,i).applyMatrix4(relative);if(clearancePoint.y<1.10&&clearancePoint.y>.40&&Math.abs(clearancePoint.x)<.56)underside=Math.min(underside,clearancePoint.z);}}}
  if(underside<.27+hunch)d.head.position.z+=.27+hunch-underside;
  // Ground every pose after articulation; the jump is the sole deliberate airborne state.
- d.rig.updateMatrixWorld(true);bounds.setFromObject(d.rig);d.rig.position.y-=bounds.min.y;groundY=d.rig.position.y;d.rig.position.y+=jump+bounce;
+ d.rig.updateMatrixWorld(true);bounds.setFromObject(d.rig);d.rig.position.y-=bounds.min.y;groundY=d.rig.position.y;d.rig.position.y+=.8*(jump+bounce);
  s.action=age>=0&&age<.94?'jump':crouching?'back':running?'run':rest?'sleep':'stand';s.hover=hovered;
  K.sound.purr((mode==='pet'&&t-s.petStart>.6)||(hovered>=0&&!pressed&&mode!=='sleep')?.5:0,t*.45);
  const h=hitTest(cursor.x,cursor.y);if(h!==hit){hit=h;post({hit:h});}K.renderer.render(K.scene,K.camera);requestAnimationFrame(frame);}
