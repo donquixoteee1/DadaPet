@@ -31,3 +31,23 @@ jobs:
         with:
           name: DadaPet-Windows
           path: win/target/release/bundle/nsis/*.exe
+  release:
+    needs: [mac, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-files
+          merge-multiple: true
+      - name: Publish installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("win/package.json"))["version"])')
+          find release-files -type f -name '*.sha256' -delete
+          cd release-files
+          sha256sum *.zip *.exe > SHA256SUMS.txt
+          gh release create "v$version" *.zip *.exe SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DadaPet v$version" --notes '花蕊呼吸幅度增强，头部随机轻摆；打字时白色键盘浮现并敲击；连续三击下蹲低头后自然起身。macOS 需在系统设置中开启输入监控。自动更新尚未配置。'
